@@ -1,40 +1,85 @@
 ---
-title: "Etienne Dagorn"
-about:
-  template: trestles
-  image: files/pic.png
-  image-width: 10em
-  image-shape: round
-  links:
-    - icon: file-earmark-text
-      text: CV (PDF)
-      href: https://www.dropbox.com/scl/fi/8ubd4j2w7lcbr4nnnckmy/CV_DAGORN.pdf?rlkey=ui5uu6h1edjcjivx4h27huxbt&st=g25cp79z&dl=0
-    - icon: envelope
-      text: Email
-      href: mailto:etienne.dagorn@univ-lille.fr
 page-layout: article
-format:
-  html:
-    include-in-header:
-      - text: "<style>
-          .figure-img {
-            width: 10%; /* adjust width here */
-          }
-          </style>"
+page-class: page-about
+pagetitle: "Etienne Dagorn"
+description: "Etienne Dagorn is an Assistant Professor of Economics at the University of Lille. Research in education economics, behavioral economics, and environmental economics."
+
 ---
 
-## Assistant Professor --- University of Lille (LEM)
+:::: about-hero
+![](files/pic.png){.about-portrait}
 
-I'm an applied microeconomist working on **education economics**, **political economy**, and **experimental economics** (lab, field, and online).\
-My work examines how incentives, norms and information shape educational choices and public decisions.
+::: {.about-intro style="text-align: justify;"}
+I am Assistant Professor of Economics at the [University of Lille](https://www.univ-lille.fr/) and a member of the [Lille Economy Management research centre](https://lem.univ-lille.fr/).
 
-------------------------------------------------------------------------
+I am an applied microeconomist. My research lies at the intersection of education economics, behavioral economics and political economy. I study how individual behavior and social environments influence education, cooperation and public decisions. I combine laboratory, field and online experiments with administrative, survey and geospatial data.
 
-**Methods:** field/lab/online experiments; causal inference; admin data; reproducible workflows.
+**Email:** [etienne.dagorn\@univ-lille.fr](mailto:etienne.dagorn@univ-lille.fr)
+:::
+::::
 
-------------------------------------------------------------------------
+:::::: interest-grid
+::: interest-item
+### Education
 
-### News
+Educational choices, student trajectories and the role of schools and teachers.
+:::
 
--   **2025-09** --- Joined University of Lille as an Assistant Prof.\
--   **2025-08** - Second paper from my postdoc published in *Applied Economics*
+::: interest-item
+### Behavior
+
+Cooperation, social norms, prosocial behavior and incentives.
+:::
+
+::: interest-item
+### Public policy
+
+Political participation, institutions and evidence-based policy design.
+:::
+::::::
+
+::::::::::: news-list
+### October 2026
+
+::: news-item
+**Publication** — My notes (in French) on <a href="/media/cours/ressources/guide_inegalites_educatives.pdf" target="_blank" rel="noopener noreferrer">Educational Inequality</a>, prepared for a discussion with students at the University of Lille, are now available online.
+:::
+
+### September 2026
+
+::: news-item
+**Publication** — Our paper on the [*Determinants of Gender Discrimination by Teachers*](https://authors.elsevier.com/sd/article/S0014-2921(26)00214-X) in *European Economic Review* is now published online.
+:::
+
+::: news-item
+**Teaching** — Website of my course on [“Experimental Analysis of Public Policies”](https://etiennedagorn.github.io/experimental-method/) is availabe online.
+:::
+
+### August 2026
+
+::: news-item
+**Working paper** — New LSE-CEP discussion paper, [“Teachers' Leniency: Experimental Evidence”](research.qmd#working-papers), with Isaac Parkes and Alberto Prati.
+:::
+
+### June 2026
+
+::: news-item
+**Publication** — Our paper on the [*Protected areas and populations' behavioral traits*](research.qmd#publications), with Valentin Journé and Cathleen Petit, is published in *Biological Conservation* .
+:::
+
+::: news-item
+**Conference** — I presented work on how teachers value school behavior at the [AFSE conference](https://afse2026.sciencesconf.org/) in Nantes and at the [ASFEE conference](https://asfee2026.sciencesconf.org/) in Lille.
+:::
+
+### April 2026
+
+::: news-item
+**Publication** — Our paper on the [*Determinants of Gender Discrimination by Teachers*](research.qmd#publications), with Marion Monnet and Philippe Colo, was conditionally accepted by the *European Economic Review*.
+:::
+
+### March 2026
+
+::: news-item
+**Publication** — My solo-authored paper on [*Social Pressure and Pro-social Behaviors Among Teenagers*](research.qmd#publications) was accepted by *Applied Economics*.
+:::
+:::::::::::

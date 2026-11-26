@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.32">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Teaching – Etienne Dagorn</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -37,10 +43,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-cec5a0e53abf3ed84780f7624409562e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-7d7de2a60e502bc36f85499a675057e2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -70,24 +76,222 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
 <style>
-  /* Réduire la largeur de la colonne gauche du layout 'trestles' */
-  .about-trestles {
-    display: grid !important;
-    grid-template-columns: 180px 1fr !important; /* ajuste au besoin */
-    align-items: start;
+body {
+  color: var(--site-ink, #25233a);
+}
+
+body main {
+  max-width: 1120px;
+}
+
+body .teaching-intro {
+  margin: 0.2rem 0 2rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--site-line, #e8e3dc);
+  border-left: 4px solid var(--site-accent, #8b3d4a);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(37, 35, 58, 0.05);
+}
+
+body .teaching-intro p {
+  margin: 0;
+  font-size: 1.03rem;
+  line-height: 1.65;
+}
+
+body main h2 {
+  margin-top: 2.15rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--site-line, #e8e3dc);
+}
+
+body .course-grid,
+body .approach-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: 1rem;
+  align-items: start;
+  margin: 1rem 0 2.4rem;
+}
+
+body .course-card,
+body .approach-item {
+  border: 1px solid var(--site-line, #e8e3dc);
+  border-radius: 8px;
+  padding: 1rem;
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(37, 35, 58, 0.06);
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+body .course-card:hover,
+body .course-card:focus-within,
+body .course-card.is-open {
+  border-color: var(--site-accent, #8b3d4a);
+  box-shadow: 0 14px 34px rgba(37, 35, 58, 0.12);
+}
+
+body .course-card:hover {
+  transform: translateY(-2px);
+}
+
+body .course-card h3,
+body .approach-item h3 {
+  margin: 0 0 0.55rem;
+  color: var(--site-ink, #25233a);
+  font-size: 1.08rem;
+  line-height: 1.3;
+}
+
+body .course-meta {
+  display: block;
+  margin: 0;
+  padding-left: 0.7rem;
+  border-left: 2px solid var(--site-line, #e8e3dc);
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--site-muted, #667085);
+}
+
+body .course-card p,
+body .approach-item p {
+  line-height: 1.6;
+}
+
+body .course-detail-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 2.2rem;
+  margin-top: 0.85rem;
+  padding: 0.36rem 0.72rem;
+  border: 1px solid var(--site-line, #e8e3dc);
+  border-radius: 6px;
+  background: var(--site-paper, #fbfaf7);
+  color: var(--site-accent, #8b3d4a);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+body .course-detail-toggle::after {
+  content: "+";
+  display: inline-grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: #fff;
+  line-height: 1;
+}
+
+body .course-card.is-open .course-detail-toggle {
+  border-color: var(--site-accent, #8b3d4a);
+  background: var(--site-accent, #8b3d4a);
+  color: #fff;
+}
+
+body .course-card.is-open .course-detail-toggle::after {
+  content: "-";
+  color: var(--site-accent, #8b3d4a);
+}
+
+body .course-detail-toggle:hover,
+body .course-detail-toggle:focus {
+  border-color: var(--site-accent, #8b3d4a);
+}
+
+body.course-js .course-card > p,
+body.course-js .course-card > details.course-outline {
+  display: none;
+}
+
+body.course-js .course-card.is-open > p,
+body.course-js .course-card.is-open > details.course-outline {
+  display: block;
+}
+
+body .topic-list {
+  margin: 0.25rem 0 0.75rem;
+  padding-left: 1.05rem;
+}
+
+body .topic-list li {
+  margin-bottom: 0.22rem;
+}
+
+body details.course-outline {
+  margin-top: 0.95rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--site-line, #e8e3dc);
+}
+
+body details.course-outline summary {
+  color: var(--site-accent, #8b3d4a);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+body .course-outline-content {
+  margin-top: 0.55rem;
+  font-size: 0.94rem;
+}
+
+body .materials-policy {
+  margin: 0.95rem 0 0;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--site-line, #e8e3dc);
+  border-radius: 6px;
+  background: var(--site-paper, #fbfaf7);
+  color: var(--site-muted, #667085);
+  font-size: 0.92rem;
+}
+
+body .resource-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.9rem;
+}
+
+body .resource-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0.42rem 0.72rem;
+  border: 1px solid var(--site-line, #e8e3dc);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--site-ink, #25233a);
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+
+body .resource-btn:hover,
+body .resource-btn:focus {
+  border-color: var(--site-accent, #8b3d4a);
+  color: var(--site-accent, #8b3d4a);
+  text-decoration: none;
+}
+
+@media (max-width: 640px) {
+  body .course-grid,
+  body .approach-grid {
+    grid-template-columns: 1fr;
   }
-  /* Limiter la taille de l'image */
-  .about-trestles .about-image img {
-    max-width: 140px;
-    height: auto;
-  }
-  /* Variante responsive (dé-commente si tu préfères auto-ajusté)
-  .about-trestles { grid-template-columns: min-content 1fr !important; }
-  */
+}
 </style>
 
 
 <link rel="stylesheet" href="custom.css">
+<meta property="og:title" content="Etienne Dagorn | Economist">
+<meta property="og:description" content="I study how incentives, social norms and information shape educational choices and public decisions.">
+<meta property="og:site_name" content="Etienne Dagorn">
+<meta name="twitter:title" content="Etienne Dagorn | Economist">
+<meta name="twitter:description" content="Etienne Dagorn, Assistant Professor of Economics at the University of Lille.">
+<meta name="twitter:card" content="summary">
 </head>
 
 <body class="nav-fixed quarto-light">
@@ -109,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
     <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Home</span></a>
+<span class="menu-text">About</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./research.html"> 
@@ -121,6 +325,11 @@ ul.task-list li input[type="checkbox"] {
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://www.dropbox.com/scl/fi/8ubd4j2w7lcbr4nnnckmy/CV_DAGORN.pdf?rlkey=ui5uu6h1edjcjivx4h27huxbt&amp;st=g25cp79z&amp;dl=0"> <i class="bi bi-file-earmark-text" role="img">
+</i> 
+<span class="menu-text">CV (PDF)</span></a>
+  </li>  
   <li class="nav-item">
     <a class="nav-link" href="https://scholar.google.com/citations?user=IzdTiDgAAAAJ&amp;hl=en&amp;oi=ao"> <i class="bi bi-google-scholar" role="img">
 </i> 
@@ -147,15 +356,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#current-courses" id="toc-current-courses" class="nav-link active" data-scroll-target="#current-courses">Current courses</a></li>
-  <li><a href="#quick-overview" id="toc-quick-overview" class="nav-link" data-scroll-target="#quick-overview">Quick overview</a></li>
-  <li><a href="#previous-courses" id="toc-previous-courses" class="nav-link" data-scroll-target="#previous-courses">Previous courses</a></li>
-  <li><a href="#logistics" id="toc-logistics" class="nav-link" data-scroll-target="#logistics">Logistics</a></li>
-  <li><a href="#ressources" id="toc-ressources" class="nav-link" data-scroll-target="#ressources">Ressources</a>
-  <ul class="collapse">
-  <li><a href="#in-french" id="toc-in-french" class="nav-link" data-scroll-target="#in-french">In French</a></li>
-  <li><a href="#in-english" id="toc-in-english" class="nav-link" data-scroll-target="#in-english">In English</a></li>
-  </ul></li>
+  <li><a href="#current-courses" id="toc-current-courses" class="nav-link active" data-scroll-target="#current-courses">Current Courses</a></li>
+  <li><a href="#past-and-occasional-courses" id="toc-past-and-occasional-courses" class="nav-link" data-scroll-target="#past-and-occasional-courses">Past and Occasional Courses</a></li>
   </ul>
 </nav>
     </div>
@@ -181,141 +383,220 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Below are my current and previous courses. Syllabi, slides, and assignments will be posted here.</p>
+<div class="teaching-intro">
+<p>My teaching focuses on applied economics, quantitative methods, experimental methods, and programming for economists.</p>
+</div>
 <section id="current-courses" class="level2">
-<h2 class="anchored" data-anchor-id="current-courses">Current courses</h2>
-<div class="cards">
-<ul>
-<li><h3 id="introduction-to-python-undergraduate" class="anchored">Introduction to Python <em>(Undergraduate)</em></h3>
-<ul>
-<li>Weekly labs; final mini-project aligned with UN SDGs.</li>
-<li>Topics: data types, control flow, functions, files, basic data analysis, plotting.</li>
-<li><strong>Materials:</strong> <a href="./media/cours/25_26/python/py_seance_1.pdf" target="_blank">Class 1</a> ; <a href="./media/cours/25_26/python/py_seance_2.pdf" target="_blank">Class 2</a> ; <a href="./media/cours/25_26/python/TP_1.pdf" target="_blank">TP 1</a> <a href="./media/cours/25_26/python/TP_1_corr.py" target="_blank">TP 1 - Correction</a></li>
-</ul></li>
-<li><h3 id="duration-models-graduate" class="anchored">Duration Models <em>(Graduate)</em></h3>
-<ul>
-<li>Survival analysis: Kaplan–Meier, Cox, AFT, parametric &amp; semi-parametric models.</li>
-<li>Hands-on in R/Stata with applied examples.</li>
-<li><strong>Materials:</strong> <em>(To be added)</em></li>
-</ul></li>
-<li><h3 id="scientific-writing-public-speaking-undergraduate" class="anchored">Scientific Writing &amp; Public Speaking <em>(Undergraduate)</em></h3>
-<ul>
-<li>Structure of papers, clarity, figures/tables, presentations, audience design.</li>
-<li><strong>Materials:</strong> <em>(To be added)</em> <a href="./media/cours/25_26/cfm/Seance_1.pdf" target="_blank">Class 1</a></li>
-</ul></li>
-<li><h3 id="public-economics-undergraduate" class="anchored">Public Economics <em>(Undergraduate)</em></h3>
-<ul>
-<li>Efficiency &amp; equity, taxation, public goods, externalities, social insurance.</li>
-<li><strong>Materials:</strong> <em>(PDF to be added)</em></li>
-</ul></li>
-<li><h3 id="introduction-to-macroeconomics-undergraduate" class="anchored">Introduction to Macroeconomics <em>(Undergraduate)</em></h3>
-<ul>
-<li>Output, inflation, unemployment; simple models; policy debates.</li>
-<li><strong>Materials:</strong> <em>(PDF to be added)</em></li>
-</ul></li>
-</ul>
+<h2 class="anchored" data-anchor-id="current-courses">Current Courses</h2>
+<div class="course-grid">
+<section id="experimental-analysis-of-public-policies" class="level3 course-card">
+<h3 class="anchored" data-anchor-id="experimental-analysis-of-public-policies">Experimental Analysis of Public Policies</h3>
+<div class="course-meta">
+<p><strong>Level:</strong> Master 1<br>
+<strong>Programme:</strong> Master in International Economics<br>
+<strong>Institution:</strong> University of Lille<br>
+<strong>Language:</strong> English<br>
+<strong>Format:</strong> 24h Lectures<br>
+<strong>Website:</strong> <a href="https://etiennedagorn.github.io/experimental-method/">Here</a></p>
 </div>
-<hr>
+<p>This course introduces experimental and quasi-experimental tools for evaluating public policies. Students work from policy questions to identification strategies, empirical diagnostics and written evaluation protocols.</p>
+<p><strong>Main topics:</strong> potential outcomes, randomized controlled trials, power, compliance, attrition, difference-in-differences, event studies, regression discontinuity, synthetic control, heterogeneous effects and pre-analysis plans.</p>
 </section>
-<section id="quick-overview" class="level2">
-<h2 class="anchored" data-anchor-id="quick-overview">Quick overview</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 9%">
-<col style="width: 51%">
-<col style="width: 39%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Level</th>
-<th>Course</th>
-<th>Format</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>UG</td>
-<td>Introduction to Python</td>
-<td>Weekly labs + project</td>
-</tr>
-<tr class="even">
-<td>G</td>
-<td>Duration Models</td>
-<td>Lectures + applied sessions</td>
-</tr>
-<tr class="odd">
-<td>UG</td>
-<td>Scientific Writing &amp; Public Speaking</td>
-<td>Workshops + presentations</td>
-</tr>
-<tr class="even">
-<td>UG</td>
-<td>Public Economics</td>
-<td>Lectures + problem sets</td>
-</tr>
-<tr class="odd">
-<td>UG</td>
-<td>Introduction to Macroeconomics</td>
-<td>Lectures + quizzes</td>
-</tr>
-</tbody>
-</table>
-<hr>
+<section id="équilibre-général-et-économie-publique" class="level3 course-card">
+<h3 class="anchored" data-anchor-id="équilibre-général-et-économie-publique">Équilibre général et économie publique</h3>
+<div class="course-meta">
+<p><strong>Level:</strong> Licence 2, undergraduate<br>
+<strong>Programme:</strong> MIASHS<br>
+<strong>Institution:</strong> University of Lille<br>
+<strong>Language:</strong> French<br>
+<strong>Format:</strong> 24 hours of lectures and 16 hours of tutorials</p>
+</div>
+<p>The course studies how markets allocate resources and how public policies respond to efficiency, equity and market-failure issues in partial and general equilibrium settings.</p>
+<p><strong>Main topics:</strong> partial equilibrium and surplus, exchange economies, Edgeworth boxes, welfare theorems, externalities, public goods, commons, asymmetric information and education externalities.</p>
 </section>
-<section id="previous-courses" class="level2">
-<h2 class="anchored" data-anchor-id="previous-courses">Previous courses</h2>
-<ul>
-<li>Complete list on my <a href="./media/CV_DAGORN.pdf" target="_blank">resume</a></li>
-</ul>
-<hr>
+<section id="introduction-à-python-pour-économistes" class="level3 course-card">
+<h3 class="anchored" data-anchor-id="introduction-à-python-pour-économistes">Introduction à Python pour économistes</h3>
+<div class="course-meta">
+<p><strong>Level:</strong> Licence 2, undergraduate<br>
+<strong>Programme:</strong> Economie-Statistique-Modélisation\ <strong>Institution:</strong> University of Lille<br>
+<strong>Language:</strong> French<br>
+<strong>Format:</strong> 12h<br>
+<strong>Website:</strong> <a href="https://etiennedagorn.github.io/intro-python-l2/">Here</a></p>
+</div>
+<p>This introductory course helps economics students acquire the foundations needed to write short Python scripts and use them for empirical economic analysis.</p>
+<p><strong>Main topics:</strong> terminal and files, scripts, variables, data types, lists, dictionaries, loops, functions, CSV files, <code>pandas</code>, descriptive statistics and basic visualisation.</p>
 </section>
-<section id="logistics" class="level2">
-<h2 class="anchored" data-anchor-id="logistics">Logistics</h2>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
+<section id="modèles-de-durée-duration-models" class="level3 course-card">
+<h3 class="anchored" data-anchor-id="modèles-de-durée-duration-models">Modèles de durée / Duration Models</h3>
+<div class="course-meta">
+<p><strong>Level:</strong> Master 2<br>
+<strong>Programme:</strong> Applied econometrics<br>
+<strong>Institution:</strong> University of Lille<br>
+<strong>Language:</strong> French<br>
+<strong>Format:</strong> 12h</p>
 </div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Office hours:</strong> by appointment<br>
-<strong>Email:</strong> etienne.dagorn@univ-lille.fr<br>
-<strong>Location:</strong> Lille University — LEM</p>
-</div>
-</div>
-<p><strong>Policies (short version):</strong></p>
-<ul>
-<li>Academic integrity: independent work unless collaboration is explicitly allowed.</li>
-<li>Late work: 1 point per minute late.</li>
-<li>Accessibility: I’m happy to arrange accommodations—please reach out early.</li>
-</ul>
-<hr>
+<p>This course introduces duration and survival models with applications in labour economics, health economics and finance. Practical work is conducted in R.</p>
+<p><strong>Main topics:</strong> survival and hazard functions, censoring, truncation, Kaplan-Meier estimation, Nelson-Aalen cumulative hazards, parametric models, Cox proportional hazards and accelerated failure-time models.</p>
 </section>
-<section id="ressources" class="level2">
-<h2 class="anchored" data-anchor-id="ressources">Ressources</h2>
-<p><a href="./media/cours/ressources/templates.zip" target="_blank">Template Latex</a></p>
-<section id="in-french" class="level3">
-<h3 class="anchored" data-anchor-id="in-french">In French</h3>
-<ul>
-<li><p><a href="./media/cours/ressources/conseil_cv.pdf" target="_blank">Conseils de rédaction CV</a></p></li>
-<li><p><a href="./media/cours/ressources/conseil_LM.pdf" target="_blank">Conseils de rédaction lettre de motivation</a></p></li>
-<li><p><a href="./media/cours/ressources/Co_authorship.pdf" target="_blank">Travailler avec des co-auteurs</a></p></li>
-<li><p><a href="./media/cours/ressources/Co_authorship.pdf" target="_blank">Travailler avec des co-auteurs</a></p></li>
-<li><p><a href="./media/cours/ressources/veille_académique.pdf" target="_blank">Suivre l’actualité Scientifique</a></p></li>
-</ul>
+<section id="introduction-à-la-logique-algorithmique-applications-avec-python" class="level3 course-card">
+<h3 class="anchored" data-anchor-id="introduction-à-la-logique-algorithmique-applications-avec-python">Introduction à la logique algorithmique : applications avec Python</h3>
+<div class="course-meta">
+<p><strong>Level:</strong> Licence 1, undergraduate<br>
+<strong>Programme:</strong> Économie-Statistique-Modélisation<br>
+<strong>Institution:</strong> University of Lille<br>
+<strong>Language:</strong> French<br>
+<strong>Format:</strong> 12h</p>
+</div>
+<p>This beginner course introduces algorithmic thinking through Python. The materials use a progressive project-based narrative to move from basic instructions to a small working program.</p>
+<p><strong>Main topics:</strong> variables, types, conditions, loops, lists, dictionaries, functions, random draws, simulations and a final mini-project.</p>
 </section>
-<section id="in-english" class="level3">
-<h3 class="anchored" data-anchor-id="in-english">In English</h3>
-<ul>
-<li><a href="./media/cours/ressources/paperwriting.pdf" target="_blank">How To Write An Economics Paper?</a></li>
-<li>Writing Tips For Economics Research Papers <a href="./media/cours/ressources/methodo_econo_dagorn_2020.pdf" target="_blank">1</a> &amp; <a href="./media/cours/ressources/Methodo_article.pdf" target="_blank">2</a></li>
-</ul>
+</div>
+</section>
+<section id="past-and-occasional-courses" class="level2">
+<h2 class="anchored" data-anchor-id="past-and-occasional-courses">Past and Occasional Courses</h2>
+<div class="course-grid">
+<section id="conférences-de-méthodes" class="level3 course-card">
+<h3 class="anchored" data-anchor-id="conférences-de-méthodes">Conférences de méthodes</h3>
+<div class="course-meta">
+<p><strong>Level:</strong> Licence 3, undergraduate<br>
+<strong>Programme:</strong> Economics<br>
+<strong>Institution:</strong> University of Lille<br>
+<strong>Language:</strong> French<br>
+<strong>Format:</strong> 10 applied sessions</p>
+</div>
+<p>This methods course develops academic writing, oral presentation and source-use skills for economics students.</p>
+</section>
+<section id="introduction-to-macroeconomics" class="level3 course-card">
+<h3 class="anchored" data-anchor-id="introduction-to-macroeconomics">Introduction to Macroeconomics</h3>
+<div class="course-meta">
+<p><strong>Level:</strong> Licence 1, undergraduate<br>
+<strong>Programme:</strong> MIASHS<br>
+<strong>Institution:</strong> University of Lille<br>
+<strong>Language:</strong> French<br>
+<strong>Format:</strong> Lectures</p>
+</div>
+<p>This introductory macroeconomics course covers stylised facts and core short-, medium- and long-run models.</p>
+<p><strong>Main topics:</strong> output, inflation, unemployment, money market, aggregate demand, IS-LM, labour market, macroeconomic equilibrium, policy in closed economy and growth.</p>
+</section>
+<section id="economics-of-education" class="level3 course-card">
+<h3 class="anchored" data-anchor-id="economics-of-education">Economics of Education</h3>
+<div class="course-meta">
+<p><strong>Level:</strong> Graduate<br>
+<strong>Institution:</strong> Paris 1- IEDES<br>
+<strong>Language:</strong> French<br>
+<strong>Format:</strong> Lecture material</p>
+</div>
+<p><strong>Main topics:</strong> historical perspectives, education and labour markets, education and growth, public intervention in education, education production functions, educational inequalities, social mobility and evaluation of education policies.</p>
+</section>
+<section id="globalization-and-development" class="level3 course-card">
+<h3 class="anchored" data-anchor-id="globalization-and-development">Globalization and Development</h3>
+<div class="course-meta">
+<p><strong>Level:</strong> Master 1<br>
+<strong>Institution:</strong> IEDES<br>
+<strong>Language:</strong> French<br>
+<strong>Format:</strong> Lectures</p>
+</div>
+<p>This course explores the complex interactions between globalization and development. It introduces students to international trade, global economic trends, worldwide inequalities, environmental challenges, and development policies.</p>
+<p><strong>Main topics:</strong> international trade, globalization, within- and between-country inequality, environmental challenges, development policies, development trajectories.</p>
+</section>
+<section id="data-visualization" class="level3 course-card">
+<h3 class="anchored" data-anchor-id="data-visualization">Data Visualization</h3>
+<div class="course-meta">
+<p><strong>Level:</strong> Master 2<br>
+<strong>Course coordinators:</strong> Marion Leturcq &amp; Etienne Dagorn<br>
+<strong>Language:</strong> French<br>
+<strong>Format:</strong> Applied computer sessions in R</p>
+</div>
+<p>This course introduces data visualization with R. It focuses on the use of graphs to communicate ideas and empirical results clearly and effectively. Students learn how to improve the readability and aesthetics of figures, with applications using <code>ggplot2</code> and spatial data.</p>
+<p><strong>Main topics:</strong> data visualization, graphical communication, <code>ggplot2</code>, spatial data, maps, legends, labels, titles, interactive visualizations.</p>
+</section>
+<section id="advanced-statistics" class="level3 course-card">
+<h3 class="anchored" data-anchor-id="advanced-statistics">Advanced Statistics</h3>
+<div class="course-meta">
+<p><strong>Level:</strong> Licence 3<br>
+<strong>Course coordinator:</strong> Etienne Dagorn<br>
+<strong>Language:</strong> French<br>
+<strong>Format:</strong> Lectures and applied work in R</p>
+</div>
+<p>This course introduces students to core statistical tools used in economics and social sciences. It covers covariance, statistical significance, basic statistical analysis in R, and the use of visualizations to communicate results to non-specialist audiences.</p>
+<p><strong>Main topics:</strong> covariance, statistical significance, statistical inference, R, data visualization, communication of statistical results.</p>
+</section>
+<section id="applied-econometrics" class="level3 course-card">
+<h3 class="anchored" data-anchor-id="applied-econometrics">Applied Econometrics</h3>
+<div class="course-meta">
+<p><strong>Level:</strong> Master 2<br>
+<strong>Course coordinator:</strong> Etienne Dagorn<br>
+<strong>Language:</strong> French<br>
+<strong>Format:</strong> Lectures and applied sessions in Stata</p>
+</div>
+<p>This course prepares students to write an empirical master’s thesis using statistical and microeconometric tools. It introduces causal inference, instrumental variables, econometric biases, selection issues, omitted-variable bias, and non-linear models. Applied sessions use Stata and emphasize reproducible statistical programming.</p>
+<p><strong>Main topics:</strong> causal inference, instrumental variables, selection bias, omitted-variable bias, non-linear models, microeconometrics, Stata, reproducibility.</p>
+</section>
+<section id="impact-evaluation" class="level3 course-card">
+<h3 class="anchored" data-anchor-id="impact-evaluation">Impact Evaluation</h3>
+<div class="course-meta">
+<p><strong>Level:</strong> Master 2<br>
+<strong>Course coordinator:</strong> Etienne Dagorn<br>
+<strong>Language:</strong> French<br>
+<strong>Format:</strong> Lectures and replication-based applied sessions</p>
+</div>
+<p>This course trains students to identify credible counterfactuals using standard econometric tools for impact evaluation. It covers regression discontinuity, matching, difference-in-differences, and synthetic control methods. Each applied session is built around the replication of a research article.</p>
+<p><strong>Main topics:</strong> counterfactual reasoning, regression discontinuity, matching, difference-in-differences, synthetic control, impact evaluation, replication.</p>
+</section>
+<section id="introduction-to-economic-analysis" class="level3 course-card">
+<h3 class="anchored" data-anchor-id="introduction-to-economic-analysis">Introduction to Economic Analysis</h3>
+<div class="course-meta">
+<p><strong>Level:</strong> Licence 1<br>
+<strong>Course coordinator:</strong> Danièle Benezech<br>
+<strong>Language:</strong> French<br>
+<strong>Format:</strong> Tutorials</p>
+</div>
+<p>This course introduces the fundamental principles of microeconomics. It covers perfect competition, market equilibrium with price and quantity rigidities, elasticities, and the historical foundations of economic analysis through classical texts.</p>
+<p><strong>Main topics:</strong> perfect competition, market equilibrium, price rigidities, quantity rigidities, elasticities, history of economic thought.</p>
+</section>
+<section id="microeconomics-market-imperfections-and-public-economics" class="level3 course-card">
+<h3 class="anchored" data-anchor-id="microeconomics-market-imperfections-and-public-economics">Microeconomics: Market Imperfections and Public Economics</h3>
+<div class="course-meta">
+<p><strong>Level:</strong> Licence 2<br>
+<strong>Course coordinator:</strong> Eric Malin<br>
+<strong>Language:</strong> French<br>
+<strong>Format:</strong> Tutorials</p>
+</div>
+<p>This course introduces public economics in the presence of market imperfections. It focuses on asymmetric information, externalities, and different property-rights regimes.</p>
+<p><strong>Main topics:</strong> public economics, market failures, asymmetric information, externalities, property rights.</p>
+</section>
+<section id="microeconomics-consumer-and-producer-theory" class="level3 course-card">
+<h3 class="anchored" data-anchor-id="microeconomics-consumer-and-producer-theory">Microeconomics: Consumer and Producer Theory</h3>
+<div class="course-meta">
+<p><strong>Level:</strong> Licence 1<br>
+<strong>Course coordinator:</strong> Olivier L’Haridon<br>
+<strong>Language:</strong> French<br>
+<strong>Format:</strong> Tutorials</p>
+</div>
+<p>This course introduces the theoretical foundations of economic decision-making by consumers and producers. Students study optimization, constrained maximization, production costs, and profit maximization.</p>
+<p><strong>Main topics:</strong> consumer choice, producer theory, optimization, constrained maximization, production costs, profit maximization.</p>
+</section>
+<section id="macroeconomics" class="level3 course-card">
+<h3 class="anchored" data-anchor-id="macroeconomics">Macroeconomics</h3>
+<div class="course-meta">
+<p><strong>Level:</strong> Licence 1<br>
+<strong>Course coordinator:</strong> Fabien Moizeau<br>
+<strong>Language:</strong> French<br>
+<strong>Format:</strong> Tutorials</p>
+</div>
+<p>This course introduces students to the main issues in macroeconomics. It covers long-run growth, inflation, the labour market, exchange rates, and basic theoretical models such as the Solow model.</p>
+<p><strong>Main topics:</strong> economic growth, inflation, labour market, exchange rates, macroeconomic equilibrium, Solow model.</p>
+</section>
+<section id="selected-public-resources" class="level2">
+<h2 class="anchored" data-anchor-id="selected-public-resources">Selected Public Resources</h2>
+<p>The resources below are general academic or professional-development materials.</p>
+<div class="resource-actions">
+<p><a href="./media/cours/ressources/templates.zip" class="resource-btn" target="_blank">LaTeX templates</a> <a href="./media/cours/ressources/conseil_cv.pdf" class="resource-btn" target="_blank">CV writing guide</a> <a href="./media/cours/ressources/conseil_LM.pdf" class="resource-btn" target="_blank">Cover-letter guide</a> <a href="./media/cours/ressources/Co_authorship.pdf" class="resource-btn" target="_blank">Working with co-authors</a> <a href="./media/cours/ressources/veille_académique.pdf" class="resource-btn" target="_blank">Academic monitoring</a> <a href="./media/cours/ressources/paperwriting.pdf" class="resource-btn" target="_blank">Writing an economics paper</a> <a href="./media/cours/ressources/methodo_econo_dagorn_2020.pdf" class="resource-btn" target="_blank">Economics writing tips</a> <a href="./media/cours/ressources/Methodo_article.pdf" class="resource-btn" target="_blank">Article-writing methodology</a></p>
+</div>
 
 
 </section>
+</div>
 </section>
 
 </main> <!-- /main -->
@@ -370,13 +651,14 @@ Note
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
@@ -722,24 +1004,71 @@ Note
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© {date:09/2025} Etienne Dagorn</p>
-</div>   
+      &nbsp;
+    </div>   
     <div class="nav-footer-center">
       &nbsp;
     </div>
     <div class="nav-footer-right">
-<p>Last updated: 09/2025</p>
+<p>Last updated: 08/2026</p>
 </div>
   </div>
 </footer>
 <script>
-// open external links in new tab
-document.addEventListener("DOMContentLoaded", function() {
-  document.querySelectorAll('a[href^="http"]').forEach(function(link) {
-    if (!link.href.includes(window.location.hostname)) {
-      link.setAttribute("target", "_blank");
-      link.setAttribute("rel", "noopener");
+document.addEventListener("DOMContentLoaded", () => {
+  const cards = document.querySelectorAll("body .course-card");
+
+  if (!cards.length) {
+    return;
+  }
+
+  document.body.classList.add("course-js");
+
+  cards.forEach((card, index) => {
+    if (card.querySelector(".course-detail-toggle")) {
+      return;
     }
+
+    const hasDetails = Array.from(card.children).some((child) =>
+      child.matches("p, details.course-outline")
+    );
+
+    if (!hasDetails) {
+      return;
+    }
+
+    const title = card.querySelector("h3")?.textContent?.trim() || `course ${index + 1}`;
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "course-detail-toggle";
+    const outlines = card.querySelectorAll("details.course-outline");
+
+    button.textContent = "View details";
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-label", `Show details for ${title}`);
+
+    const anchor = card.querySelector(".course-meta") || card.querySelector("h3");
+
+    if (anchor) {
+      anchor.insertAdjacentElement("afterend", button);
+    } else {
+      card.prepend(button);
+    }
+
+    button.addEventListener("click", (event) => {
+      event.stopPropagation();
+
+      const isOpen = !card.classList.contains("is-open");
+
+      card.classList.toggle("is-open", isOpen);
+      outlines.forEach((outline) => {
+        outline.open = isOpen;
+      });
+      button.textContent = isOpen ? "Hide details" : "View details";
+      button.setAttribute("aria-expanded", String(isOpen));
+      button.setAttribute("aria-label", `${isOpen ? "Hide" : "Show"} details for ${title}`);
+    });
   });
 });
 </script>

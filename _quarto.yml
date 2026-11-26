@@ -8,18 +8,29 @@ project:
 website:
   title: "Etienne Dagorn"
   site-url: "https://etiennedagorn.github.io/edagorn"
-  description: "Assistant Professor, Lille University - LEM"
+  description: "Etienne Dagorn, Assistant Professor of Economics at the University of Lille and member of LEM."
   favicon: files/favicon.png
+  open-graph:
+    title: "Etienne Dagorn | Economist"
+    description: "I study how incentives, social norms and information shape educational choices and public decisions."
+    site-name: "Etienne Dagorn"
+  twitter-card:
+    title: "Etienne Dagorn | Economist"
+    description: "Etienne Dagorn, Assistant Professor of Economics at the University of Lille."
   navbar:
-    background: primary
+    background: "#3B1F5E"
+    foreground: "#FDDCB5"
     left:
       - href: index.qmd
-        text: Home
+        text: About
       - href: research.qmd
         text: Research
       - href: teaching.qmd
         text: Teaching
     right:
+      - icon: file-earmark-text
+        text: CV (PDF)
+        href: https://www.dropbox.com/scl/fi/8ubd4j2w7lcbr4nnnckmy/CV_DAGORN.pdf?rlkey=ui5uu6h1edjcjivx4h27huxbt&st=g25cp79z&dl=0
       - icon: google-scholar
         text: Scholar
         href: https://scholar.google.com/citations?user=IzdTiDgAAAAJ&hl=en&oi=ao
@@ -27,8 +38,7 @@ website:
         text: ORCID
         href: https://orcid.org/0000-0002-1105-603X
   page-footer:
-    left: "© {date:09/2025} Etienne Dagorn"
-    right: "Last updated: 09/2025"
+    right: "Last updated: 08/2026"
 
 format:
   html:

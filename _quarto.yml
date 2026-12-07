@@ -3,6 +3,7 @@ project:
   output-dir: _site
   resources:
     - media/CV_DAGORN.pdf
+    - media/cours/modeles_duree/**
 
 
 website:

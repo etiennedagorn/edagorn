@@ -1,0 +1,8 @@
+"variable","description","type","unite","valeurs"
+"id_episode","Identifiant de l'épisode dans le fichier fourni.","texte","",""
+"duree","Durée observée jusqu'à l'événement ou à la fin du suivi.","numerique","jours",""
+"evenement","Décès, quelle qu'en soit la cause enregistrée.","binaire","","1 = événement observé ; 0 = censure à droite"
+"age","Âge au diagnostic.","numerique","années",""
+"sexe","Sexe dans la source.","categorie","","femme ; homme"
+"region","État regroupé ; NSW inclut ACT, Other regroupe WA, SA, NT et TAS.","categorie","","NSW ; VIC ; QLD ; Other"
+"calendrier_diagnostic","Années écoulées depuis le plus ancien diagnostic de l'extrait retenu ; repère de calendrier, pas durée de maladie.","numerique","années",""

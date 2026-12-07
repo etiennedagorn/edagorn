@@ -341,7 +341,9 @@ This introductory course helps economics students acquire the foundations needed
 **Programme:** Applied econometrics\
 **Institution:** University of Lille\
 **Language:** French\
-**Format:** 12h
+**Format:** 12h\
+**Website:** [Course materials](https://etiennedagorn.github.io/edagorn/media/cours/modeles_duree/)\
+**Assessment 2026–2027:** [Instructions and datasets (PDF)](https://etiennedagorn.github.io/edagorn/media/cours/modeles_duree/evaluation/2026-2027/consignes_et_sujets.pdf)
 :::
 
 This course introduces duration and survival models with applications in labour economics, health economics and finance. Practical work is conducted in R.
